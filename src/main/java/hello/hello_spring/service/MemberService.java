@@ -2,10 +2,14 @@ package hello.hello_spring.service;
 
 import hello.hello_spring.domain.Member;
 import hello.hello_spring.repository.MemberRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
+
+//JPA를 사용하려면 Service 계층에 @Transactional을 해줘야한다. 데이터를 저장하고 변경할때는 항상 해줘야한다.
+@Transactional
 public class MemberService
 {
     private final MemberRepository memberRepository;
