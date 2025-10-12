@@ -125,11 +125,11 @@ public class JdbcMemberRepository implements MemberRepository
         }
     }
 
-    @Override
-    public void clearStore()
-    {
+//    @Override
+//    public void clearStore()
+//    {
         //do nothing
-    }
+//    }
 
 
     @Override

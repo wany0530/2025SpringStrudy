@@ -46,9 +46,9 @@ public class JpaMemberRepository implements MemberRepository
         return em.createQuery("SELECT m FROM Member m", Member.class).getResultList();
     }
 
-    @Override
-    public void clearStore()
-    {
-
-    }
+//    @Override
+//    public void clearStore()
+//    {
+//        do nothing
+//    }
 }

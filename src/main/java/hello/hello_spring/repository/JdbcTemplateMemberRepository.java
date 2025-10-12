@@ -59,11 +59,11 @@ public class JdbcTemplateMemberRepository implements MemberRepository
         return jdbcTemplate.query("SELECT * FROM member", memberRowMapper());
     }
 
-    @Override
-    public void clearStore()
-    {
+//    @Override
+//    public void clearStore()
+//    {
         //do nothing
-    }
+//    }
 
     public RowMapper<Member> memberRowMapper()
     {

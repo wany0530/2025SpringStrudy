@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.*;
 class MemberServiceTest
 {
     MemberService memberService;
-    MemberRepository memberRepository;
+    MemoryMemberRepository memberRepository;
 
     @BeforeEach
     public void beforeEach()
@@ -35,7 +35,7 @@ class MemberServiceTest
     {
         // given : 무언가가 주어졌는데
         Member member = new Member();
-        member.setName("spring");
+        member.setName("spring200");
 
         // when : 이걸로 실행했을때.
         Long saveId = memberService.join(member);

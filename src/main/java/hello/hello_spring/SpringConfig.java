@@ -23,28 +23,40 @@ public class SpringConfig
 
 
 // JPA에서는 아래꺼 사용.
-    private EntityManager em;
+//    private EntityManager em;
+//
+//    @Autowired
+//    public SpringConfig(EntityManager em)
+//    {
+//        this.em = em;
+//    }
+//
+//    @Bean
+//    public MemberService memberService()
+//    {
+//        return new MemberService(memberRepository());
+//    }
 
-    @Autowired
-    public SpringConfig(EntityManager em)
+//    @Bean
+//    public MemberRepository memberRepository()
+//    {
+//        return new MemoryMemberRepository();
+//        return new JdbcMemberRepository(dataSource);
+//        return new JdbcTemplateMemberRepository(dataSource);
+//        return new JpaMemberRepository(em);
+//    }
+
+// 스프링 데이터 JPA에서는 아래꺼 사용.
+    private final MemberRepository memberRepository;
+
+    public SpringConfig(MemberRepository memberRepository)
     {
-        this.em = em;
+        this.memberRepository = memberRepository;
     }
 
     @Bean
     public MemberService memberService()
     {
-        return new MemberService(memberRepository());
+        return new MemberService(memberRepository);
     }
-
-    @Bean
-    public MemberRepository memberRepository()
-    {
-//        return new MemoryMemberRepository();
-//        return new JdbcMemberRepository(dataSource);
-//        return new JdbcTemplateMemberRepository(dataSource);
-        return new JpaMemberRepository(em);
-    }
-
-
 }

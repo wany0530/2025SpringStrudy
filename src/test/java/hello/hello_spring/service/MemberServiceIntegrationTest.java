@@ -34,7 +34,7 @@ class MemberServiceIntegrationTest
     {
         // given : 무언가가 주어졌는데
         Member member = new Member();
-        member.setName("spring");
+        member.setName("spring100");
 
         // when : 이걸로 실행했을때.
         Long saveId = memberService.join(member);
